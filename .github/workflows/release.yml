@@ -1,0 +1,76 @@
+name: Release
+
+# Push a tag such as v0.1.0 to build, test, pack and publish to nuget.org, then create a GitHub Release.
+#
+# Publishing uses NuGet Trusted Publishing (no long-lived API key). Before the first release:
+#   1. On nuget.org, add a Trusted Publishing policy for this repository and the workflow file release.yml.
+#   2. Add the repository secret NUGET_USER with your nuget.org profile name (not your email).
+#   3. Create the "nuget" environment in the repository settings, optionally with required reviewers.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: write # create the GitHub Release
+      id-token: write # NuGet Trusted Publishing
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Check the tag matches Version in Directory.Build.props
+        id: version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          props="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props)"
+          if [ "$tag" != "$props" ]; then
+            echo "::error::Tag v$tag does not match <Version>$props</Version> in Directory.Build.props"
+            exit 1
+          fi
+          echo "value=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Check CHANGELOG has a section for this version
+        run: |
+          awk -v v="${{ steps.version.outputs.value }}" '
+            $0 ~ "^## " v "( |$)" { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+            END { if (!found) exit 1 }
+          ' CHANGELOG.md > release-notes.md || { echo "::error::No '## ${{ steps.version.outputs.value }}' section in CHANGELOG.md"; exit 1; }
+
+      - name: Build
+        run: dotnet build Sitewright.slnx -c Release
+
+      - name: Test
+        run: dotnet test Sitewright.slnx -c Release --no-build
+
+      - name: Pack
+        run: dotnet pack Sitewright.slnx -c Release --no-build -o artifacts
+
+      - name: Log in to nuget.org
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Push to nuget.org
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" artifacts/*.nupkg artifacts/*.snupkg --title "$GITHUB_REF_NAME" --notes-file release-notes.md --verify-tag

@@ -1,0 +1,22 @@
+name: Feature request
+description: Something you need from SharePoint Server that the library doesn't do yet.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need to do?
+      description: The task you're automating, not only the API you'd like. Which REST endpoint or CSOM call does it today, if you know?
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: SharePoint Server build
+      placeholder: "SharePoint Server Subscription Edition, 26H1"
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help confirm it?
+      options:
+        - label: I can run a scrubbed recording on my farm once it's implemented.

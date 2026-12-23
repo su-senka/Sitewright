@@ -1,0 +1,56 @@
+name: Bug report
+description: Something doesn't work against your SharePoint Server farm.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Don't paste real host names, logins, credentials or your organisation's data.** Use placeholders such as `sharepoint.contoso.local` and `CONTOSO\jdoe`.
+        Security problems go to [private vulnerability reporting](https://github.com/su-senka/Sitewright/security/advisories/new), not here.
+  - type: input
+    id: version
+    attributes:
+      label: Sitewright version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: SharePoint Server build
+      description: "`dotnet run --project samples/Sitewright.Sample -- <siteUrl> whoami` prints it."
+      placeholder: "SharePoint Server Subscription Edition (16.0.0.18xxx), 26H1"
+    validations:
+      required: true
+  - type: dropdown
+    id: auth
+    attributes:
+      label: Authentication and platform
+      options:
+        - Windows auth, app on Windows
+        - Windows auth (Kerberos), app on Linux
+        - Windows auth (NTLM), app on Linux
+        - Other (describe below)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The call you made, what you expected, and the exception with its StatusCode and CorrelationId.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: recording
+    attributes:
+      label: Recording (optional, scrubbed)
+      description: A recording of the failing call (`SP_RECORD_DIR`). Replace host names, URLs, file names, logins, display names and emails with placeholders first.
+      render: json
+  - type: checkboxes
+    id: scrubbed
+    attributes:
+      label: Check
+      options:
+        - label: I removed real host names, logins, credentials and organisation data from this report.
+          required: true

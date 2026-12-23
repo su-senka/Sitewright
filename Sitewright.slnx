@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sitewright/Sitewright.csproj" />
+    <Project Path="src/Sitewright.HealthChecks/Sitewright.HealthChecks.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/Sitewright.Sample/Sitewright.Sample.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sitewright.Tests/Sitewright.Tests.csproj" />
+    <Project Path="tests/Sitewright.DependencyInjection.Tests/Sitewright.DependencyInjection.Tests.csproj" />
+  </Folder>
+</Solution>
