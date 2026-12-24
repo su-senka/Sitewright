@@ -48,7 +48,8 @@ internal sealed class SharePointHealthCheck(ISharePointSiteClient siteClient) : 
                 ["login"] = user.LoginName,
                 ["webUrl"] = web.Url,
                 ["serverVersion"] = web.ServerVersion ?? "unknown",
-                ["product"] = web.ProductName ?? "unknown"
+                ["product"] = web.ProductName ?? "unknown",
+                ["featureUpdate"] = web.FeatureUpdate ?? "n/a"
             };
 
             return HealthCheckResult.Healthy($"Connected to '{web.Title}' as {user.LoginName}.", data);

@@ -49,7 +49,7 @@ internal static class Smoke
             await Step("site: web info and build", async () =>
             {
                 var web = await site.GetWebInfoAsync();
-                Console.WriteLine($"        {web.ProductName ?? "unknown product"} ({web.ServerVersion ?? "no version header"})");
+                Console.WriteLine($"        {web.ProductName ?? "unknown product"}{(web.FeatureUpdate is { } update ? " " + update : "")} ({web.ServerVersion ?? "no version header"})");
             });
 
             // Folders

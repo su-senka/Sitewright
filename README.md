@@ -160,7 +160,7 @@ The sample CLI is a quick smoke test. It authenticates as the current Windows us
 dotnet run --project samples/Sitewright.Sample -- https://sharepoint.contoso.local/sites/team whoami
 # User:    i:0#.w|contoso\jdoe (John Doe)
 # Web:     Team <https://sharepoint.contoso.local/sites/team>
-# Server:  SharePoint Server Subscription Edition (16.0.0.18xxx)
+# Server:  SharePoint Server Subscription Edition 26H2 (16.0.0.20326)
 
 dotnet run --project samples/Sitewright.Sample -- <siteUrl> ls "/sites/team/Shared Documents"
 dotnet run --project samples/Sitewright.Sample -- <siteUrl> upload ./big.iso "/sites/team/Shared Documents"

@@ -7,7 +7,7 @@ Most integration problems with on-prem SharePoint are authentication or URL prob
 ```csharp
 var site = provider.GetRequiredService<ISharePointSiteClient>();
 var user = await site.GetCurrentUserAsync();   // i:0#.w|contoso\svc-sharepoint
-var web = await site.GetWebInfoAsync();        // title, URL, LCID, "SharePoint Server Subscription Edition (16.0.0.18xxx)"
+var web = await site.GetWebInfoAsync();        // title, URL, LCID, "SharePoint Server Subscription Edition", FeatureUpdate "26H2"
 ```
 
 The sample CLI does the same from the command line: `sitewright-sample <siteUrl> whoami`.
@@ -21,7 +21,7 @@ builder.Services.AddHealthChecks().AddSharePointOnPrem(tags: ["ready"]);
 app.MapHealthChecks("/health/ready", new() { Predicate = r => r.Tags.Contains("ready") });
 ```
 
-The check is **Healthy** when SharePoint answers and accepts the credentials. Its data contains `login`, `webUrl`, `serverVersion` and `product`. Rejected credentials, unreachable hosts, and timeouts each produce a distinct description.
+The check is **Healthy** when SharePoint answers and accepts the credentials. Its data contains `login`, `webUrl`, `serverVersion`, `product` and `featureUpdate`. Rejected credentials, unreachable hosts, and timeouts each produce a distinct description.
 
 ## Correlation ids
 

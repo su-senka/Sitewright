@@ -19,7 +19,7 @@ body:
     attributes:
       label: SharePoint Server build
       description: "`dotnet run --project samples/Sitewright.Sample -- <siteUrl> whoami` prints it."
-      placeholder: "SharePoint Server Subscription Edition (16.0.0.18xxx), 26H1"
+      placeholder: "SharePoint Server Subscription Edition 26H2 (16.0.0.20326), Standard ring"
     validations:
       required: true
   - type: dropdown

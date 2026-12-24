@@ -42,11 +42,32 @@ public class SharePointSiteClientTests
     [InlineData("16.0.0.5317", "SharePoint 2016")]
     [InlineData("16.0.0.10337", "SharePoint 2019")]
     [InlineData("16.0.0.17928", "SharePoint Server Subscription Edition")]
+    [InlineData("16.0.20326.20440", "SharePoint Server Subscription Edition")]
+    [InlineData("16.0.4690.1000", "SharePoint 2016")]
     [InlineData("garbage", null)]
     [InlineData(null, null)]
     public void GetProductName_MapsBuildToProduct(string? build, string? expected)
     {
         SharePointProductVersion.GetProductName(build).Should().Be(expected);
+    }
+
+    [Theory]
+    [InlineData("16.0.0.14326", "RTM")]
+    [InlineData("16.0.0.14931", "RTM")]
+    [InlineData("16.0.0.15601", "22H2")]
+    [InlineData("16.0.0.17928", "24H2")]
+    [InlineData("16.0.0.19725", "26H1")]
+    [InlineData("16.0.0.20326", "26H2")]
+    [InlineData("16.0.20326.20440", "26H2")]
+    [InlineData("16.0.19127.20338", "25H2")]
+    [InlineData("16.0.0.20926", "newer than 26H2")]
+    [InlineData("16.0.0.10337", null)]
+    [InlineData("15.0.0.4569", null)]
+    [InlineData("garbage", null)]
+    [InlineData(null, null)]
+    public void GetFeatureUpdate_MapsSubscriptionEditionBuilds(string? build, string? expected)
+    {
+        SharePointProductVersion.GetFeatureUpdate(build).Should().Be(expected);
     }
 
     private static SharePointSiteClient CreateSut(QueueMessageHandler handler)
