@@ -8,6 +8,11 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # The library targets net10.0 (LTS) and should not force newer major
+      # versions on consumers. Raise these together with the target framework.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
     groups:
       microsoft-extensions:
         patterns: ["Microsoft.Extensions.*"]
