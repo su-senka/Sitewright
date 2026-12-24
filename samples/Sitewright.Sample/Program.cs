@@ -62,7 +62,7 @@ try
             var web = await site.GetWebInfoAsync();
             Console.WriteLine($"User:    {user.LoginName} ({user.Title}){(user.IsSiteAdmin ? ", site admin" : "")}");
             Console.WriteLine($"Web:     {web.Title} <{web.Url}>");
-            Console.WriteLine($"Server:  {web.ProductName ?? "unknown"} ({web.ServerVersion ?? "no version header"})");
+            Console.WriteLine($"Server:  {web.ProductName ?? "unknown"}{(web.FeatureUpdate is { } update ? " " + update : "")} ({web.ServerVersion ?? "no version header"})");
             break;
         }
         case "health":

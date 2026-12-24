@@ -21,7 +21,7 @@ First public release, as a preview. The server responses in the tests are writte
 - Login normalization through `ILoginNameNormalizer` (`jdoe`, `CONTOSO\jdoe` → `i:0#.w|CONTOSO\jdoe`).
 
 ### Site, diagnostics, hosting
-- `ISharePointSiteClient`: current user and web information, including the server build and product name (`SharePointProductVersion`).
+- `ISharePointSiteClient`: current user and web information, including the server build, product name and Subscription Edition feature update (`SharePointWebInfo.FeatureUpdate`, `SharePointProductVersion.GetFeatureUpdate`).
 - `AddSharePointOnPrem(...)` for dependency injection, with an `IConfiguration` overload and a `configureHttpClient` callback. All clients share one named `HttpClient` (`ServiceCollectionExtensions.HttpClientName`).
 - `Sitewright.HealthChecks`: `AddHealthChecks().AddSharePointOnPrem()`.
 - `IHttpClientBuilder.AddSharePointRecording(directory)`: opt-in recording of requests and responses to JSON files, with credentials, cookies and form digests redacted.
