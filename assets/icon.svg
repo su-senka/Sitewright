@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#1F2A37"/>
+  <!-- A carpenter's set square: the "wright" in Sitewright -->
+  <path d="M136 112 h72 v216 h168 v72 h-240 z" fill="#F2B544"/>
+  <g stroke="#1F2A37" stroke-width="10" stroke-linecap="round">
+    <line x1="172" y1="150" x2="208" y2="150"/>
+    <line x1="184" y1="190" x2="208" y2="190"/>
+    <line x1="172" y1="230" x2="208" y2="230"/>
+    <line x1="184" y1="270" x2="208" y2="270"/>
+    <line x1="248" y1="364" x2="248" y2="400"/>
+    <line x1="288" y1="376" x2="288" y2="400"/>
+    <line x1="328" y1="364" x2="328" y2="400"/>
+  </g>
+</svg>
