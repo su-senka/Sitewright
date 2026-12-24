@@ -9,7 +9,14 @@ Open an issue with the bug report template. It asks for:
 - the exception, including `StatusCode` and `CorrelationId`,
 - if you can, a recording of the failing call (set `SP_RECORD_DIR`, see the README).
 
-**Scrub recordings before you attach them.** The recorder redacts credentials, cookies and form digests. It does not touch host names, URLs, file names, logins, display names or email addresses. Replace them with placeholders such as `sharepoint.contoso.local` and `CONTOSO\jdoe`. Don't attach anything that contains your organisation's data.
+The best report is a recorded `smoke` run:
+
+```bash
+SP_RECORD_DIR=./recordings dotnet run --project samples/Sitewright.Sample -- <siteUrl> smoke "/sites/team/Shared Documents"
+dotnet run --project samples/Sitewright.Sample -- scrub ./recordings ./recordings-scrubbed --replace "YourOrg=Contoso"
+```
+
+**Scrub recordings before you attach them, then read them.** The recorder redacts credentials, cookies and form digests. `scrub` also replaces host names, logins, e-mail addresses, user display names and IPs. Neither touches file, folder or list names or metadata values. Don't attach anything that contains your organisation's data.
 
 ## Pull requests
 

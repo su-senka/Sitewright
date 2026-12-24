@@ -141,6 +141,7 @@ builder.Services.AddSharePointOnPrem(builder.Configuration.GetSection("SharePoin
 - [Files and folders](https://github.com/su-senka/Sitewright/blob/master/docs/files.md)
 - [Security: groups, users, permissions](https://github.com/su-senka/Sitewright/blob/master/docs/security.md)
 - [Diagnostics and troubleshooting](https://github.com/su-senka/Sitewright/blob/master/docs/troubleshooting.md)
+- [Safe automation: dry runs, recycle-first deletes, what is safe to retry](https://github.com/su-senka/Sitewright/blob/master/docs/safe-automation.md)
 - [Changelog](https://github.com/su-senka/Sitewright/blob/master/CHANGELOG.md)
 - [Security policy](https://github.com/su-senka/Sitewright/blob/master/SECURITY.md) and [contributing](https://github.com/su-senka/Sitewright/blob/master/CONTRIBUTING.md)
 
@@ -165,9 +166,11 @@ dotnet run --project samples/Sitewright.Sample -- <siteUrl> ls "/sites/team/Shar
 dotnet run --project samples/Sitewright.Sample -- <siteUrl> upload ./big.iso "/sites/team/Shared Documents"
 ```
 
-Commands: `whoami`, `health`, `ls`, `upload`, `download`, `versions`.
+Commands: `whoami`, `health`, `ls`, `upload`, `download`, `versions`, `smoke`, `scrub`.
 
-Set `SP_RECORD_DIR=./recordings` to write every request and response to JSON files, with credentials, cookies and form digests redacted. These recordings are how the library gets checked against real servers: attaching them to an issue helps more than anything else. **Recordings still contain host names, URLs, file names, logins and display names.** Replace them with placeholders (`sharepoint.contoso.local`, `CONTOSO\jdoe`) before you share a recording, and don't share recordings that contain your organisation's data.
+`smoke "<library>"` runs every client call against a scratch folder and a scratch site group, then deletes both (see [Smoke test](https://github.com/su-senka/Sitewright/blob/master/docs/troubleshooting.md#smoke-test)). It's the most useful thing you can run for this project.
+
+Set `SP_RECORD_DIR=./recordings` to write every request and response to JSON files, with credentials, cookies and form digests redacted. These recordings are how the library gets checked against real servers: attaching them to an issue helps more than anything else. **Recordings still contain host names, URLs, file names, logins and display names.** Run `scrub` on them before you share them, then read the result: it replaces host names, logins, e-mails, user display names and IPs, but not file, folder or list names (see [Scrubbing recordings](https://github.com/su-senka/Sitewright/blob/master/docs/troubleshooting.md#scrubbing-recordings)). Don't share recordings that contain your organisation's data.
 
 ## Building from source
 

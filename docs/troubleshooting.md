@@ -39,6 +39,13 @@ Every `SharePointException` created from an HTTP response carries `CorrelationId
 | Upload fails for large files | Single-request limit (web application maximum upload size) or `HttpTimeoutMinutes`. | Use `UploadChunkedAsync`; raise the timeout. |
 | `SharePointTransientException` (429/503) | Throttling or farm under load. | Wait for `RetryAfter`, or add a resilience handler for GET requests. |
 | Validation error about `%` | Paths must be passed decoded. | Pass `/sites/team/Shared Documents`, not `Shared%20Documents`. |
+| `HttpRequestException` with *The SSL connection could not be established* or *RemoteCertificateNameMismatch* | The farm uses an internal CA the machine doesn't trust, or the URL's host isn't on the certificate. | Install the CA's root certificate in the trust store (see [auth.md](auth.md#proxies-and-tls)). Use the host name on the certificate, not an IP address or alias. |
+| 407 *Proxy Authentication Required*, or 401 only when going through a proxy | A proxy sits between you and the farm. NTLM doesn't work through most proxies. | Bypass the proxy for the farm's host, or set `Proxy` with credentials on the handler (see [auth.md](auth.md#proxies-and-tls)). |
+| Slow first request, or 401 then success | Negotiate falls back from Kerberos to NTLM, or a connection was downgraded to HTTP/1.1. | Check the SPN for the site host. The library already sends HTTP/1.1; don't raise the version on the shared client. |
+
+## Smoke test
+
+`sitewright-sample <siteUrl> smoke "<library>"` runs every client call against a scratch folder (`sitewright-smoke-<timestamp>`) inside the library and a scratch site group, then deletes both. It prints one line per call, so you can see which behaviour differs on your farm. It needs an account that can create folders and site groups and manage permissions (a site owner). Deleted items stay in the site recycle bin.
 
 ## Recording traffic
 
@@ -63,4 +70,22 @@ Each request/response pair goes to its own JSON file. The recorder:
 - truncates text bodies after 64 KiB;
 - never changes the response your code sees, and swallows its own failures.
 
-Recordings **still contain site URLs, file and folder names, user logins, display names and e-mail addresses**. Review and edit them before you share them. Leave the recorder off in production.
+Recordings **still contain site URLs, file and folder names, user logins, display names and e-mail addresses**. Scrub them before you share them, and leave the recorder off in production.
+
+## Scrubbing recordings
+
+```bash
+sitewright-sample scrub ./recordings ./recordings-scrubbed --replace "Fabrikam=Contoso" --replace "Legal=Team"
+```
+
+Or from code: `new SharePointRecordingScrubber(options).ScrubDirectoryAsync(source, target)`.
+
+The scrubber writes copies with:
+
+- host names replaced by `sharepoint.contoso.local` (schema hosts such as `schemas.microsoft.com` stay),
+- logins replaced by `i:0#.w|CONTOSO\user1`, `user2@contoso.com` and fake SIDs, the same placeholder for the same person in every file,
+- display names of users and AD groups replaced by `User 1`, `User 2`,
+- IP addresses replaced by `192.0.2.x`,
+- anything you pass with `--replace`.
+
+It doesn't know your file, folder, list or field names, or metadata values. Read the scrubbed files before you attach them to an issue, and don't share recordings that contain your organisation's data. The originals are never changed.

@@ -25,7 +25,8 @@ First public release, as a preview. The server responses in the tests are writte
 - `AddSharePointOnPrem(...)` for dependency injection, with an `IConfiguration` overload and a `configureHttpClient` callback. All clients share one named `HttpClient` (`ServiceCollectionExtensions.HttpClientName`).
 - `Sitewright.HealthChecks`: `AddHealthChecks().AddSharePointOnPrem()`.
 - `IHttpClientBuilder.AddSharePointRecording(directory)`: opt-in recording of requests and responses to JSON files, with credentials, cookies and form digests redacted.
-- Sample CLI (`samples/Sitewright.Sample`) for smoke-testing a farm.
+- `SharePointRecordingScrubber`: replaces host names, logins, e-mail addresses, user display names and IP addresses in recordings with stable placeholders, so they can be shared or used as test fixtures.
+- Sample CLI (`samples/Sitewright.Sample`): `whoami`, `health`, `ls`, `upload`, `download`, `versions`, plus `smoke` (runs every client call against a scratch folder and group, then cleans up) and `scrub`.
 
 ### Behaviour
 - Form digests are fetched, cached and refreshed. A write rejected because the digest went stale is retried once.
